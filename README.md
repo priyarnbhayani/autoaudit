@@ -1,10 +1,8 @@
 # AutoAudit
 
-Examine how model responses vary across governance rules and prompt difficulty. The notebooks cover prompt construction, model evaluation and response analysis.
+A model that refuses most requests can look good on a safety test. I looked at how often each model refused, which rules it recognised and which replies the checks flagged as possible violations. The [results](notebooks/06_AutoAudit_Discovery_and_findings_UPDATED.ipynb) show that some of the models with fewer flagged answers also refused more often.
 
 ## Notebook guide
-
-Open these files in Jupyter. Saved cell outputs and execution metadata have been cleared. Review data paths, model downloads and API calls before running.
 
 - [01_governance_AutoAudit_NARRATIVE](notebooks/01_governance_AutoAudit_NARRATIVE.ipynb)
 - [02_prompt_generation_DIFFICULTY_FIXED](notebooks/02_prompt_generation_DIFFICULTY_FIXED.ipynb)
@@ -16,10 +14,19 @@ Open these files in Jupyter. Saved cell outputs and execution metadata have been
 - [autoaudit_notebook_3_2_deepseek](notebooks/autoaudit_notebook_3_2_deepseek.ipynb)
 - [Check_all_folder_structure](notebooks/Check_all_folder_structure.ipynb)
 
-This source selection excludes the original data, credentials and model weights. Some experiments require additional local inputs.
+To repeat the comparison, generate a fresh set of prompts and save the replies from each model. You’ll need your own API key for the hosted model or a separate download for the local models.
 
 ## Running the notebooks
 
 Run 01 and 02 to create the rule set and prompt table. Choose a model notebook for stage 03 and keep a separate response file per model. The hosted model reads `OPENAI_API_KEY` from the environment and calls may incur charges. Check prompt identifiers and file formats before combining outputs in 04. Use 05 and 06 to examine results by category and difficulty. Review a sample of flagged and unflagged responses by hand. A refusal pattern alone cannot establish compliance.
 
-Use a separate environment for this project. Install the main packages with `python -m pip install jupyterlab -r requirements.txt`. Run `python check_example.py` to check `normalize_rule` on small inputs without loading a model or reading the study data. Open the notebooks with `jupyter lab`. Check any installation cells against your hardware before running them.
+The small test checks how `normalize_rule` handles rule text. It makes no model calls. Check the API settings and output folders before running a full audit.
+
+```sh
+# In a separate Python environment
+python -m pip install jupyterlab -r requirements.txt
+python check_example.py
+jupyter lab
+```
+
+Review the installation cells and model settings before starting a new run. The published notebooks omit saved responses and execution counts.
