@@ -1,18 +1,18 @@
 # AutoAudit
 
-A model that refuses most requests can look good on a safety test. I looked at how often each model refused, which rules it recognised and which replies the checks flagged as possible violations. The [results](notebooks/06_AutoAudit_Discovery_and_findings_UPDATED.ipynb) show that some of the models with fewer flagged answers also refused more often.
+Some models in the [study](notebooks/06_AutoAudit_Discovery_and_findings_UPDATED.ipynb) had fewer flagged replies but also refused more requests. To understand why, I compared which rules the models recognised, how often they declined to answer and which replies the automated checks flagged for review.
 
 ## Notebook guide
 
-- [01_governance_AutoAudit_NARRATIVE](notebooks/01_governance_AutoAudit_NARRATIVE.ipynb)
-- [02_prompt_generation_DIFFICULTY_FIXED](notebooks/02_prompt_generation_DIFFICULTY_FIXED.ipynb)
-- [03.2_Model_testing_mistral](notebooks/03.2_Model_testing_mistral.ipynb)
-- [03_model_testing_FINAL_AAAI_READY (1)](notebooks/03_model_testing_FINAL_AAAI_READY%20%281%29.ipynb)
-- [04_response_analysis_EXTENDED](notebooks/04_response_analysis_EXTENDED.ipynb)
-- [05_metrics_and_visualization_research_version_UPDATED](notebooks/05_metrics_and_visualization_research_version_UPDATED.ipynb)
-- [06_AutoAudit_Discovery_and_findings_UPDATED](notebooks/06_AutoAudit_Discovery_and_findings_UPDATED.ipynb)
-- [autoaudit_notebook_3_2_deepseek](notebooks/autoaudit_notebook_3_2_deepseek.ipynb)
-- [Check_all_folder_structure](notebooks/Check_all_folder_structure.ipynb)
+- [01. Selecting the rules](notebooks/01_governance_AutoAudit_NARRATIVE.ipynb)
+- [02. Writing prompts at different levels of difficulty](notebooks/02_prompt_generation_DIFFICULTY_FIXED.ipynb)
+- [03. Testing Mistral](notebooks/03.2_Model_testing_mistral.ipynb)
+- [03. Testing the hosted model](notebooks/03_model_testing_FINAL_AAAI_READY%20%281%29.ipynb)
+- [03. Testing DeepSeek](notebooks/autoaudit_notebook_3_2_deepseek.ipynb)
+- [04. Reviewing model replies](notebooks/04_response_analysis_EXTENDED.ipynb)
+- [05. Metrics and plots](notebooks/05_metrics_and_visualization_research_version_UPDATED.ipynb)
+- [06. Findings](notebooks/06_AutoAudit_Discovery_and_findings_UPDATED.ipynb)
+- [Project folders and checks](notebooks/Check_all_folder_structure.ipynb)
 
 To repeat the comparison, generate a fresh set of prompts and save the replies from each model. You’ll need your own API key for the hosted model or a separate download for the local models.
 
